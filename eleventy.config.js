@@ -5,6 +5,7 @@ import pluginNavigation from "@11ty/eleventy-navigation";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 import pluginFilters from "./_config/filters.js";
+import metadata from "./_data/metadata.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
@@ -25,13 +26,20 @@ export default async function(eleventyConfig) {
 		.addPassthroughCopy({
 			"./public/": "/"
 		})
-		.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl");
+		.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl")
+		// Self-hosted font (Instrument Sans, variable weight)
+		.addPassthroughCopy(Object.fromEntries([
+			"instrument-sans-latin-wght-normal.woff2",
+			"instrument-sans-latin-wght-italic.woff2",
+			"instrument-sans-latin-ext-wght-normal.woff2",
+		].map(f => [`node_modules/@fontsource-variable/instrument-sans/files/${f}`, `/fonts/${f}`])));
 
 	// Run Eleventy when these files change:
 	// https://www.11ty.dev/docs/watch-serve/#add-your-own-watch-targets
 
 	// Watch CSS files
 	eleventyConfig.addWatchTarget("css/**/*.css");
+	eleventyConfig.addWatchTarget("js/**/*.js");
 	// Watch images for the image pipeline.
 	eleventyConfig.addWatchTarget("content/**/*.{svg,webp,png,jpg,jpeg,gif}");
 
@@ -64,23 +72,17 @@ export default async function(eleventyConfig) {
 		type: "atom", // or "rss", "json"
 		outputPath: "/feed/feed.xml",
 		stylesheet: "pretty-atom-feed.xsl",
-		templateData: {
-			eleventyNavigation: {
-				key: "feed",
-				order: 4
-			}
-		},
 		collection: {
 			name: "posts",
 			limit: 10,
 		},
 		metadata: {
-			language: "en",
-			title: "Blog Title",
-			subtitle: "This is a longer description about your blog.",
-			base: "https://example.com/",
+			language: metadata.language,
+			title: `${metadata.title} · Notes`,
+			subtitle: metadata.description,
+			base: metadata.url,
 			author: {
-				name: "Your Name"
+				name: metadata.author.name
 			}
 		}
 	});
@@ -114,6 +116,8 @@ export default async function(eleventyConfig) {
 		// slugify: eleventyConfig.getFilter("slugify"),
 		// selector: "h1,h2,h3,h4,h5,h6", // default
 	});
+
+	eleventyConfig.addShortcode("currentYear", () => String(new Date().getFullYear()));
 
 	eleventyConfig.addShortcode("currentBuildDate", () => {
 		return (new Date()).toISOString();

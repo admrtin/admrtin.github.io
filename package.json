@@ -1,7 +1,7 @@
 {
-	"name": "eleventy-base-blog",
-	"version": "9.0.0",
-	"description": "A starter repository for a blog web site using the Eleventy site generator.",
+	"name": "admrtin.github.io",
+	"version": "1.0.0",
+	"description": "Personal academic website of Adam Martin, built with Eleventy.",
 	"type": "module",
 	"scripts": {
 		"build": "npx @11ty/eleventy",
@@ -15,27 +15,21 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git://github.com/11ty/eleventy-base-blog.git"
+		"url": "git+https://github.com/admrtin/admrtin.github.io.git"
 	},
-	"author": "Zach Leatherman (https://zachleat.com/)",
+	"author": "Adam Martin (https://admrtin.github.io/)",
 	"license": "MIT",
 	"engines": {
 		"node": ">=18"
 	},
-	"funding": {
-		"type": "opencollective",
-		"url": "https://opencollective.com/11ty"
-	},
-	"bugs": {
-		"url": "https://github.com/11ty/eleventy-base-blog/issues"
-	},
-	"homepage": "https://github.com/11ty/eleventy-base-blog#readme",
+	"homepage": "https://admrtin.github.io/",
 	"devDependencies": {
 		"@11ty/eleventy": "^3.1.6",
 		"@11ty/eleventy-img": "^7.0.0",
 		"@11ty/eleventy-navigation": "^1.0.5",
 		"@11ty/eleventy-plugin-rss": "^3.0.0",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+		"@fontsource-variable/instrument-sans": "^5.3.1",
 		"cross-env": "^10.1.0",
 		"luxon": "^3.7.2",
 		"prismjs": "^1.30.0",
