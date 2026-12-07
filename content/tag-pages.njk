@@ -11,7 +11,7 @@ const pagination = {
 const eleventyExcludeFromCollections = true;
 
 const eleventyComputed = {
-	title: "Tagged '{{ tag }}'",
+	title: "Tagged “{{ tag }}”",
 	permalink: function(data) {
 		// If DuplicatePermalinkOutputError occurs, check that no tag occurs
 		// with differing case, e.g. "RSS" and "rss".
@@ -19,9 +19,9 @@ const eleventyComputed = {
 	}
 };
 ---
-<h1>Tagged “{{ tag }}”</h1>
+<h1>{{ tag }}</h1>
 
 {% set postslist = collections[ tag ] %}
 {% include "postslist.njk" %}
 
-<p>See <a href="tags.njk">all tags</a>.</p>
+<p class="muted" style="margin-top: 3rem"><a href="/tags/">All tags</a> &nbsp; <a href="/notes/">All notes</a></p>

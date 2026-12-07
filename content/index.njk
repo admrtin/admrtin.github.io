@@ -1,29 +1,68 @@
 ---js
 const eleventyNavigation = {
-	key: "home",
+	key: "Home",
 	order: 1
 };
-
 const numberOfLatestPostsToShow = 3;
+const bodyClass = "home";
 ---
-{% set postsCount = collections.posts | length %}
-{% set latestPostsCount = postsCount | min(numberOfLatestPostsToShow) %}
-<h1>Latest {{ latestPostsCount }} Post{% if latestPostsCount != 1 %}s{% endif %}</h1>
+{%- if metadata.headshot %}
+<img class="headshot" src="{{ metadata.headshot }}" alt="Photo of {{ metadata.author.name }}" width="224" height="224">
+{%- endif %}
+<h1 class="visually-hidden">{{ metadata.author.name }}</h1>
 
-{% set postslist = collections.posts | head(-1 * numberOfLatestPostsToShow) %}
-{% set postslistCounter = postsCount %}
-{% include "postslist.njk" %}
+<p class="lede">I'm a graduate student in Computer Science at the Colorado School of Mines and a Research Software Engineering intern at NLR. My thesis is in scientific machine learning (SciML): hybrid models that couple deep learning with numerical rainfall-runoff models, and at NLR I work on RouteE Compass, an open-source energy-aware routing engine.</p>
+{#- TODO: add a sentence or two on what your thesis is trying to answer and why it matters. #}
 
-{% set morePosts = postsCount - numberOfLatestPostsToShow %}
-{% if morePosts > 0 %}
-<p>{{ morePosts }} more post{% if morePosts != 1 %}s{% endif %} can be found in <a href="blog.njk">the archive</a>.</p>
-{% endif %}
-
-{# List every content page in the project #}
-{#
-<ul>
-	{%- for entry in collections.all %}
-	<li><a href="{{ entry.url }}"><code>{{ entry.url }}</code></a></li>
+<dl class="grid">
+	{%- for p in metadata.positions %}
+	<dt>{{ p.label }}</dt>
+	<dd>
+		<ul class="plain-list stacked">
+			{%- for item in p.items %}
+			<li>{{ item.title }}<br><span class="muted">{{ item.org }}</span></li>
+			{%- endfor %}
+		</ul>
+	</dd>
 	{%- endfor %}
-</ul>
-#}
+
+	<dt>Research</dt>
+	<dd>
+		<ul class="plain-list stacked">
+			<li>Coupling deep learning with numerical rainfall-runoff models<br><span class="muted">Scientific machine learning, M.S. thesis, Colorado School of Mines</span></li>
+			<li>Energy-aware routing with <a href="https://github.com/NatLabRockies/routee-compass">RouteE Compass</a><br><span class="muted">Research software, NLR</span></li>
+		</ul>
+		<p style="margin-top: 0.75em"><a href="/research/">More about my research</a></p>
+	</dd>
+
+	{%- if news.length %}
+	<dt>News</dt>
+	<dd>
+		<ul class="rows">
+			{%- for item in news %}
+			<li><time datetime="{{ item.date }}">{{ item.date }}</time><span>{{ item.text | safe }}</span></li>
+			{%- endfor %}
+		</ul>
+	</dd>
+	{%- endif %}
+
+	{%- set postsCount = collections.posts | length %}
+	{%- if postsCount > 0 %}
+	<dt>Notes</dt>
+	<dd>
+		{% set postslist = collections.posts | head(-1 * numberOfLatestPostsToShow) %}
+		{% include "postslist.njk" %}
+		{%- if postsCount > numberOfLatestPostsToShow %}<p><a href="/notes/">All notes</a></p>{% endif %}
+	</dd>
+	{%- endif %}
+
+	<dt>Elsewhere</dt>
+	<dd>
+		<ul class="inline-list">
+			{%- for link in links %}
+			<li><a href="{{ link.url }}" rel="me">{{ link.label }}</a></li>
+			{%- endfor %}
+			{%- if metadata.cv %}<li><a href="{{ metadata.cv }}">CV</a></li>{% endif %}
+		</ul>
+	</dd>
+</dl>

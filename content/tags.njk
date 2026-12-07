@@ -1,8 +1,10 @@
+---
+title: Tags
+---
 <h1>Tags</h1>
 
-<ul>
-{% for tag in collections | getKeys | filterTagList | sortAlphabetically %}
-	{% set tagUrl %}/tags/{{ tag | slugify }}/{% endset %}
-	<li><a href="{{ tagUrl }}" class="post-tag">{{ tag }}</a></li>
-{% endfor %}
+<ul class="inline-list">
+{%- for tag in collections | getKeys | filterTagList | sortAlphabetically %}
+	<li><a href="/tags/{{ tag | slugify }}/" class="post-tag">{{ tag }}</a></li>
+{%- endfor %}
 </ul>

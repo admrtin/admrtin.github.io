@@ -1,0 +1,18 @@
+---js
+const eleventyNavigation = {
+	key: "Notes",
+	order: 4
+};
+const title = "Notes";
+const description = "Notes and writing by Adam Martin.";
+---
+<h1>Notes</h1>
+
+{%- if collections.posts and collections.posts.length %}
+{% set postslist = collections.posts %}
+{% set showDescriptions = true %}
+{% include "postslist.njk" %}
+<p class="muted" style="margin-top: 3rem"><a href="/tags/">Tags</a> &nbsp; <a href="/feed/feed.xml">RSS</a></p>
+{%- else %}
+<p class="muted">Nothing here yet.</p>
+{%- endif %}

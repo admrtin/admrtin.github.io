@@ -1,0 +1,29 @@
+---js
+const eleventyNavigation = {
+	key: "Projects",
+	order: 3
+};
+const title = "Projects";
+const description = "Software and research projects by Adam Martin.";
+---
+<h1>Projects</h1>
+
+{%- if projects.length %}
+<dl class="grid">
+	{%- for project in projects %}
+	<dt>{{ project.year }}</dt>
+	<dd>
+		<strong>{{ project.title }}</strong>
+		<p>{{ project.description | safe }}</p>
+		{%- if project.tags %}<p class="muted">{{ project.tags | join(", ") }}</p>{% endif %}
+		{%- if project.links %}
+		<ul class="inline-list">
+			{%- for link in project.links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{%- endfor %}
+		</ul>
+		{%- endif %}
+	</dd>
+	{%- endfor %}
+</dl>
+{%- else %}
+<p class="muted">Coming soon. For now, see <a href="https://github.com/admrtin">GitHub</a>.</p>
+{%- endif %}
