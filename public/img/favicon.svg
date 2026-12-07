@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+	<style>
+		.bg { fill: #f6f6f4; }
+		.road { fill: none; stroke: #111; stroke-width: 2.8; }
+		.car { fill: #2f7a57; }
+		@media (prefers-color-scheme: dark) {
+			.bg { fill: #121212; }
+			.road { stroke: #ececec; }
+			.car { fill: #7abf9a; }
+		}
+	</style>
+	<clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
+	<rect class="bg" width="32" height="32" rx="7"/>
+	<g clip-path="url(#tile)">
+		<path class="road" d="M-1 17 C9 12 21 20 33 14"/>
+		<path class="road" d="M14 -1 C10 10 20 20 15 33"/>
+	</g>
+	<circle class="car" cx="24" cy="15.9" r="3.3"/>
+</svg>
