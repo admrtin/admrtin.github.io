@@ -83,9 +83,19 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-/* Road network: tiled SVG (black strokes) under the content.
-   Dark mode inverts it to light strokes. */
+/* Road network: tiled SVG (black strokes) framing the page edges.
+   A horizontal mask keeps the content column on plain --bg and fades
+   the roads in toward the viewport edges. Dark mode inverts the strokes. */
 body::before {
+	--clear: calc(var(--measure) / 2 + var(--gap) * 2); /* half-width kept clear */
+	--fade: 10rem;                                       /* fade-in distance */
+	--edge-mask: linear-gradient(to right,
+		#000 0,
+		#000 calc(50% - var(--clear) - var(--fade)),
+		transparent calc(50% - var(--clear)),
+		transparent calc(50% + var(--clear)),
+		#000 calc(50% + var(--clear) + var(--fade)),
+		#000 100%);
 	content: "";
 	position: fixed;
 	inset: 0;
@@ -93,6 +103,8 @@ body::before {
 	pointer-events: none;
 	background: url("/img/roads.svg") 0 0 / 640px repeat;
 	opacity: 0.075;
+	-webkit-mask-image: var(--edge-mask);
+	mask-image: var(--edge-mask);
 }
 :root[data-theme="dark"] body::before {
 	filter: invert(1);
