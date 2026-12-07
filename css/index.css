@@ -85,7 +85,9 @@ body {
 
 /* Road network: tiled SVG (black strokes) framing the page edges.
    A horizontal mask keeps the content column on plain --bg and fades
-   the roads in toward the viewport edges. Dark mode inverts the strokes. */
+   the roads in toward the viewport edges. Dark mode inverts the strokes.
+   cars.svg is the same tile with SMIL-animated dots along the roads that
+   wrap across tile edges, so the motion loops without seams. */
 body::before {
 	--clear: calc(var(--measure) / 2 + var(--gap) * 2); /* half-width kept clear */
 	--fade: 10rem;                                       /* fade-in distance */
@@ -101,10 +103,15 @@ body::before {
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
-	background: url("/img/roads.svg") 0 0 / 640px repeat;
+	background:
+		url("/img/cars.svg") 0 0 / 640px repeat,  /* animated dots on the arterials */
+		url("/img/roads.svg") 0 0 / 640px repeat;
 	opacity: 0.075;
 	-webkit-mask-image: var(--edge-mask);
 	mask-image: var(--edge-mask);
+}
+@media (prefers-reduced-motion: reduce) {
+	body::before { background: url("/img/roads.svg") 0 0 / 640px repeat; }
 }
 :root[data-theme="dark"] body::before {
 	filter: invert(1);
