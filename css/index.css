@@ -83,12 +83,15 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-/* Road network: tiled SVG (black strokes) framing the page edges.
-   A horizontal mask keeps the content column on plain --bg and fades
-   the roads in toward the viewport edges. Dark mode inverts the strokes.
-   cars.svg is the same tile with SMIL-animated dots along the roads that
-   wrap across tile edges, so the motion loops without seams. */
-body::before {
+/* Road network, framing the page edges. Two fixed layers share one tile:
+   - body::before: arterial roads (roads.svg, black strokes, inverted in dark
+     mode) plus cars.svg, SMIL-animated dots that drive the arterials and
+     wrap across tile edges so the motion loops without seams.
+   - body::after: service roads (roads-service.svg) used as a mask over
+     --accent, so they take the theme color in light and dark mode.
+   A horizontal mask keeps the content column on plain --bg and fades the
+   roads in toward the viewport edges. */
+body {
 	--clear: calc(var(--measure) / 2 + var(--gap) * 2); /* half-width kept clear */
 	--fade: 10rem;                                       /* fade-in distance */
 	--edge-mask: linear-gradient(to right,
@@ -98,17 +101,34 @@ body::before {
 		transparent calc(50% + var(--clear)),
 		#000 calc(50% + var(--clear) + var(--fade)),
 		#000 100%);
+}
+body::before, body::after {
 	content: "";
 	position: fixed;
 	inset: 0;
-	z-index: -1;
 	pointer-events: none;
+}
+body::before {
+	z-index: -1;
 	background:
-		url("/img/cars.svg") 0 0 / 640px repeat,  /* animated dots on the arterials */
+		url("/img/cars.svg") 0 0 / 640px repeat,
 		url("/img/roads.svg") 0 0 / 640px repeat;
 	opacity: 0.075;
 	-webkit-mask-image: var(--edge-mask);
 	mask-image: var(--edge-mask);
+}
+body::after {
+	z-index: -2; /* under the arterials, so crossings read as the main road */
+	background: var(--accent);
+	opacity: 0.3;
+	-webkit-mask:
+		url("/img/roads-service.svg") 0 0 / 640px repeat,
+		var(--edge-mask);
+	-webkit-mask-composite: source-in;
+	mask:
+		url("/img/roads-service.svg") 0 0 / 640px repeat,
+		var(--edge-mask);
+	mask-composite: intersect;
 }
 @media (prefers-reduced-motion: reduce) {
 	body::before { background: url("/img/roads.svg") 0 0 / 640px repeat; }
@@ -434,6 +454,6 @@ pre:not([class*="language-"]) {
 }
 
 @media print {
-	.site-header nav, .theme-toggle, .site-footer, #skip-link, body::before { display: none; }
+	.site-header nav, .theme-toggle, .site-footer, #skip-link, body::before, body::after { display: none; }
 	body { max-width: none; color: #000; background: #fff; }
 }
