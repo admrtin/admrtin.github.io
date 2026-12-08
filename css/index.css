@@ -62,20 +62,6 @@
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Text selection: route blue in light mode, system default in dark mode.
-   Plain hex (no var()/light-dark()), since ::selection support for those
-   is inconsistent across browsers. Keep in sync with --route. */
-:root:not([data-theme="dark"]) ::selection {
-	background-color: #2f5f9a;
-	color: #fff;
-}
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) ::selection {
-		background-color: Highlight;
-		color: HighlightText;
-	}
-}
-
 @view-transition { navigation: auto; }
 
 html {
