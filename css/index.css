@@ -52,6 +52,7 @@
 	--rule:    light-dark(#d9d9d6, #2c2c2c);
 	--code-bg: light-dark(#ececea, #1c1c1c);
 	--accent:  light-dark(#2f7a57, #7abf9a);
+	--route:   light-dark(#2f5f9a, #7aa6d6); /* connector routes + arrows */
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"]  { color-scheme: dark; }
@@ -83,15 +84,17 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-/* Road network, framing the page edges. Two fixed layers share one tile:
+/* Road network, framing the page edges. Three fixed layers share one tile:
+   - body::after: neighborhood streets (roads-service.svg) used as a mask
+     over --accent, so they take the theme color in light and dark mode.
+   - html::before: connector routes (routes.svg) masked over --route, with
+     SMIL-animated arrows that travel outward from each neighborhood center.
    - body::before: arterial roads (roads.svg, black strokes, inverted in dark
      mode) plus cars.svg, SMIL-animated dots that drive the arterials and
      wrap across tile edges so the motion loops without seams.
-   - body::after: service roads (roads-service.svg) used as a mask over
-     --accent, so they take the theme color in light and dark mode.
    A horizontal mask keeps the content column on plain --bg and fades the
    roads in toward the viewport edges. */
-body {
+html {
 	--clear: calc(var(--measure) / 2 + var(--gap) * 2); /* half-width kept clear */
 	--fade: 10rem;                                       /* fade-in distance */
 	--edge-mask: linear-gradient(to right,
@@ -102,7 +105,7 @@ body {
 		#000 calc(50% + var(--clear) + var(--fade)),
 		#000 100%);
 }
-body::before, body::after {
+body::before, body::after, html::before {
 	content: "";
 	position: fixed;
 	inset: 0;
@@ -127,6 +130,20 @@ body::after {
 	-webkit-mask-composite: source-in;
 	mask:
 		url("/img/roads-service.svg") 0 0 / 640px repeat,
+		var(--edge-mask);
+	mask-composite: intersect;
+}
+/* Same z-index as body::before; tree order puts it under the arterials. */
+html::before {
+	z-index: -1;
+	background: var(--route);
+	opacity: 0.45;
+	-webkit-mask:
+		url("/img/routes.svg") 0 0 / 640px repeat,
+		var(--edge-mask);
+	-webkit-mask-composite: source-in;
+	mask:
+		url("/img/routes.svg") 0 0 / 640px repeat,
 		var(--edge-mask);
 	mask-composite: intersect;
 }
